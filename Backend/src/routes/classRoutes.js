@@ -14,6 +14,7 @@ const {
     updateClass,
     deleteClass,
     joinClass,
+    leaveClass,
     getClassStudents
 } = require("../controllers/classController")
 
@@ -53,6 +54,13 @@ router.post(
     verifyToken,
     checkRole("student"),
     joinClass
+)
+
+router.post(
+    "/:id/leave",
+    verifyToken,
+    checkRole("student"),
+    leaveClass
 )
 
 router.get(

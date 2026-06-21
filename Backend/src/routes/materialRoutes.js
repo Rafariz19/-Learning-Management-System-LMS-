@@ -3,7 +3,8 @@ const router = express.Router()
 
 const {
     uploadMaterial,
-    getMaterialsByClass
+    getMaterialsByClass,
+    downloadMaterial
 } = require("../controllers/materialController")
 
 const {
@@ -30,6 +31,12 @@ router.get(
     "/class/:classId",
     verifyToken,
     getMaterialsByClass
+)
+
+router.get(
+    "/download/:filename",
+    verifyToken,
+    downloadMaterial
 )
 
 module.exports = router

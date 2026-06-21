@@ -1,4 +1,5 @@
 const db = require("../config/db")
+const path = require("path")
 
 exports.uploadMaterial = (
     req,
@@ -97,4 +98,19 @@ exports.getMaterialsByClass = ( req, res) => {
 
         }
     )
+}
+
+exports.downloadMaterial = (
+    req,
+    res
+) => {
+
+    const filePath = path.join(
+        __dirname,
+        "../../uploads",
+        req.params.filename
+    )
+
+    res.download(filePath)
+
 }

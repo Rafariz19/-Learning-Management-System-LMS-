@@ -6,7 +6,7 @@ exports.createClass = (
 ) => {
 
     const {
-        title,
+        class_name,
         description
     } = req.body
 
@@ -15,7 +15,7 @@ exports.createClass = (
     const sql = `
     INSERT INTO classes
     (
-        title,
+        class_name,
         description,
         teacher_id
     )
@@ -25,7 +25,7 @@ exports.createClass = (
     db.query(
         sql,
         [
-            title,
+            class_name,
             description,
             teacher_id
         ],
@@ -105,14 +105,14 @@ exports.updateClass = (
     const { id } = req.params
 
     const {
-        title,
+        class_name,
         description
     } = req.body
 
     const sql = `
     UPDATE classes
     SET
-        title=?,
+        class_name=?,
         description=?
     WHERE id=?
     AND teacher_id=?
@@ -121,7 +121,7 @@ exports.updateClass = (
     db.query(
         sql,
         [
-            title,
+            class_name,
             description,
             id,
             req.user.id
@@ -180,8 +180,8 @@ exports.joinClass = (
     res
 ) => {
 
-    const class_id = req.params.id
     const student_id = req.user.id
+    const class_id = req.params.id
 
     const sql = `
     INSERT INTO enrollments
@@ -211,6 +211,37 @@ exports.joinClass = (
         }
     )
 
+}
+
+exports.leaveClass = (
+    req, res
+) => { 
+    const student_id = req.user.id
+    const class_id = req.params.id
+
+    const sql = `
+    DELETE FROM enrollments
+    WHERE student_id = ?
+    AND class_id = ?
+    `
+
+    db.query(
+        sql,
+        [
+            student_id,
+            class_id
+        ],
+        (err, result) => {
+
+            if (err) {
+                return res.status(500).json(err)
+            }
+
+            res.status(201).json({
+                message: "leave class successfully"
+            })
+        }
+    )
 }
 
 exports.getClassStudents = (
